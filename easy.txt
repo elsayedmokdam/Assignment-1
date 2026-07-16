@@ -1,0 +1,63 @@
+1. forEach Vs for...of ?
+------------------------
+
+=> Both are used for iteration but with the different purpose :
+
+forEach => * Is an array method that run concurrently (parallel) and we can't use it with async functions(async & await) because it doesn't make the loop wait for each iteration to finish.
+           * only works on arrays.
+           * can't use break or continue.
+for...of =>* Is iterable over the values of an object and run sequentially (serial) and can be used with async functions (async & await).
+           * can use break or continue.
+
+================================================
+2. Hoisting and TDZ ?
+----------------------
+
+=> Hoisting is a js behavior of moving the declaration of variables and functions to the top of their scope before the code is executed.
+=> The period where a variable is declared but not initialized is known as TDZ (Temporal Dead Zone) and using it will throw ReferenceError.
+=> It behaves differently depending on how the variable is declared (var, let, const).
+        * Declared with var : Hoisted and automatically initialized with undefined.
+        * Declared with let and const : Hoisted but not initialized and the variables remains in TDZ until initialized.
+
+Examples:
+---------
+console.log(a); // undefined
+var a = 10;
+
+console.log(b); // cannot access before initialization
+let b = 10;
+
+console.log(c); // cannot access before initialization
+const c = 10;
+
+================================================
+3. == Vs ===
+-------------
+* == : Compare values
+* === : Compare values and types
+
+================================================
+4. try & catch
+--------------
+
+try {
+    code that might throw an error
+} catch (error) {
+    code to handle the error
+}
+=> It is important for async operations because it allows to handle errors that may occur during the execution of an asynchronous operation and prevent crashing.
+
+================================================
+5. Type conversion Vs Type coercion
+-----------------------------------
+
+=> Both of them is to convert one data type to another. The difference is how it is done:
+      * Type conversion (Type casting) => It is called explicit conversion and is performed manually by the developer.
+      * Type coercion => It is called implicit conversion and it is performed automatically by the the js enjine.
+
+Examples:
+---------
+let a = 10;
+let b = "20";
+console.log(a + +b); // 30 => converted manually
+console.log(a + b); // 1020 => converted automatically
